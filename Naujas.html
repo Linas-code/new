@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <title>Paprastas SVG grafikas</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; }
+    .bar { fill: steelblue; }
+    .label { font-size: 12px; text-anchor: middle; }
+  </style>
+</head>
+<body>
+  <h1>SVG stulpelinė diagrama</h1>
+
+  <svg id="chart" width="500" height="250"></svg>
+
+  <script>
+    const data = [5, 9, 3, 7, 11, 4];    // tavo duomenys
+    const svg = document.getElementById('chart');
+    const w = svg.clientWidth, h = svg.clientHeight;
+    const padding = 30;
+    const bw = (w - padding*2) / data.length;
+    const max = Math.max(...data);
+
+    // Ašys (paprastai)
+    const axis = document.createElementNS('http://www.w3.org/2000/svg','line');
+    axis.setAttribute('x1', padding);
+    axis.setAttribute('y1', h - padding);
+    axis.setAttribute('x2', w - padding);
+    axis.setAttribute('y2', h - padding);
+    axis.setAttribute('stroke', '#333');
+    svg.appendChild(axis);
+
+    // Stulpeliai + etiketės
+    data.forEach((v, i) => {
+      const x = padding + i*bw + 5;
+      const bh = (v/max)*(h - padding*2);
+      const y = h - padding - bh;
+
+      const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('y', y);
+      rect.setAttribute('width', bw - 10);
+      rect.setAttribute('height', bh);
+      rect.setAttribute('class', 'bar');
+      svg.appendChild(rect);
+
+      const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+      label.setAttribute('x', x + (bw-10)/2);
+      label.setAttribute('y', h - 10);
+      label.setAttribute('class', 'label');
+      label.textContent = i+1;
+      svg.appendChild(label);
+    });
+  </script>
+</body>
+</html>
